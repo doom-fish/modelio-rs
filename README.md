@@ -18,6 +18,20 @@ modelio-rs = "0.4.3"
 - macOS 11 or newer (the Swift bridge's deployment target). `Utility::convert_to_usdz` needs macOS 15 and returns an error on older systems.
 - Xcode or the Swift toolchain, used by `build.rs` to build the bridge.
 
+Build an `x86_64` macOS binary with a deployment target of macOS 11.0 or later. Rust builds
+`x86_64` macOS binaries for macOS 10.12 by default. With that target, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswiftCore.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=11.0` in the
+environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "11.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Highlights
 
 - `Asset` for loading, exporting, and walking ModelIO assets
